@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Yong Zhu — AI Engineer</title>
 <meta name="description" content="AI Engineer working on humanoid robot control, manipulation policy learning, and sim-to-real transfer. Based in Tokyo." />
+<link rel="alternate" hreflang="en" href="index.html" />
+<link rel="alternate" hreflang="ja" href="ja.html" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -72,6 +74,16 @@
   .btn-solid{background:var(--teal);color:#06231f;border-color:var(--teal);font-weight:600}
   .btn-solid:hover{background:#62e6d4;color:#06231f}
   .hamburger{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:6px}
+
+  /* ---- language toggle ---- */
+  .lang-toggle{
+    display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    font-family:var(--mono);font-size:12px;letter-spacing:.03em;
+  }
+  .lang-toggle a{padding:7px 13px;color:var(--muted);transition:color .2s,background .2s}
+  .lang-toggle a:hover{color:var(--text)}
+  .lang-toggle a.active{background:rgba(79,214,196,.1);color:var(--teal);pointer-events:none}
+  .lang-toggle a + a{border-left:1px solid var(--line)}
 
   /* ---- hero ---- */
   .hero{padding:100px 0 80px}
@@ -147,9 +159,31 @@
   .project p{font-size:15px;flex:1}
   .project .stack{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
   .project .stack .chip{font-size:11.5px;padding:4px 9px}
-  .project .links{display:flex;gap:10px;margin-top:auto}
+  .project .links{display:flex;gap:10px;margin-top:auto;align-items:center}
   .project .links a{font-family:var(--mono);font-size:12.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;transition:color .2s}
   .project .links a:hover{color:var(--teal)}
+  /* placeholder links (no real URL yet) */
+  .project .links a[href="#"]{opacity:.45;pointer-events:none}
+  /* live link — has a real destination */
+  .project .links a.live{
+    color:var(--teal);
+    padding:5px 11px;
+    border:1px solid rgba(79,214,196,.35);border-radius:7px;
+    background:rgba(79,214,196,.06);
+    transition:border-color .2s,background .2s,box-shadow .2s;
+  }
+  .project .links a.live:hover{
+    border-color:var(--teal);
+    background:rgba(79,214,196,.12);
+    box-shadow:0 0 14px -6px rgba(79,214,196,.55);
+  }
+  .project .links a.live .arr{display:inline-block;transition:transform .2s}
+  .project .links a.live:hover .arr{transform:translate(2px,-2px)}
+  /* full-width research card (thesis) */
+  .project.wide{grid-column:1 / -1;flex-direction:row}
+  .project.wide .cover{width:34%;min-height:100%;aspect-ratio:auto;border-bottom:none;border-right:1px solid var(--line)}
+  .project.wide .body{flex:1}
+  .project .subtitle-jp{font-family:var(--mono);font-size:12px;color:var(--muted);margin:-4px 0 10px;letter-spacing:.02em}
 
   /* resume */
   .resume-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -258,8 +292,12 @@
     .nav-links.open{display:flex}
     .nav-links a{padding:12px 0;width:100%;border-bottom:1px solid var(--line);font-size:16px}
     .nav-links .btn{margin-top:14px}
+    .nav-links .lang-toggle{margin-top:14px}
+    .nav-links .lang-toggle a{padding:8px 16px;width:auto;border-bottom:none;font-size:13px}
     .hamburger{display:block}
     .about-grid,.skills-grid,.domains,.projects,.resume-grid{grid-template-columns:1fr}
+    .project.wide{flex-direction:column}
+    .project.wide .cover{width:100%;aspect-ratio:16/9;border-right:none;border-bottom:1px solid var(--line)}
     .telemetry .cell{border-right:none;border-bottom:1px solid var(--line)}
     .telemetry .row{flex-direction:column}
     .telemetry .row:last-child .cell:last-child{border-bottom:none}
@@ -282,6 +320,10 @@
       <a href="#domains">AI Domains</a>
       <a href="#projects">Projects</a>
       <a href="#resume">Résumé</a>
+      <div class="lang-toggle" aria-label="Language">
+        <a href="index.html" class="active" aria-current="page">EN</a>
+        <a href="ja.html" hreflang="ja">日本語</a>
+      </div>
       <!-- TODO: replace href with your real résumé PDF (e.g. /resume.pdf) -->
       <a href="#" class="btn btn-solid">Résumé ↓</a>
     </div>
@@ -302,7 +344,7 @@
           <p class="name-jp">朱勇 / Zhu Yong</p>
           <h1>Yong Zhu</h1>
           <p class="tagline">Building <span class="accent">Physical AI</span> &amp; <span class="accent">Generative AI</span> — from simulation to the real world.</p>
-          <p class="lead">I work across generative and physical AI — from voice agents and agentic-payment demos to the full manipulation pipeline on the Unitree G1: data collection, teleoperation, imitation and reinforcement learning, and on-robot deployment. Software-engineering trained with a deep-learning focus, and always learning at the frontier.</p>
+          <p class="lead">I work across generative and physical AI — my path has traced the field's own arc: single agents, then multi-agent systems, then agentic AI, and now physical AI on the Unitree G1. I believe AGI will meaningfully improve life for everyone, and I love this technology — building with it, learning it, and most of all landing it in the real world where it makes a tangible difference.</p>
           <div class="hero-cta">
             <a href="#projects" class="btn btn-solid">View projects</a>
             <button class="btn" id="chatOpenHero">✦ Ask AI about me</button>
@@ -326,9 +368,14 @@
           <div class="cell"><div class="k">Languages</div><div class="v">日本語 · 中文 · English</div></div>
         </div>
         <div class="row">
-          <div class="cell"><div class="k">Focus</div><div class="v">Humanoid robotics</div></div>
+          <div class="cell"><div class="k">Education</div><div class="v">Waseda University — M.Eng. (2024)</div></div>
+          <div class="cell"><div class="k">Career</div><div class="v">Deloitte · AI Engineer (2025 – present)</div></div>
+          <div class="cell"><div class="k">Focus</div><div class="v">Generative AI · Physical AI</div></div>
+        </div>
+        <div class="row">
           <div class="cell"><div class="k">Stack</div><div class="v">Isaac Lab · LeRobot · PyTorch</div></div>
-          <div class="cell"><div class="k">Domains</div><div class="v">ML · DL · GenAI · Physical AI<span class="cursor"></span></div></div>
+          <div class="cell"><div class="k">Domains</div><div class="v">ML · DL · GenAI · Physical AI</div></div>
+          <div class="cell"><div class="k">Certified</div><div class="v">Google Cloud × 2 · Databricks<span class="cursor"></span></div></div>
         </div>
       </div>
     </div>
@@ -341,9 +388,10 @@
       <h2 class="section-title">Engineer at the sim-to-real boundary</h2>
       <div class="about-grid">
         <div>
-          <p>I'm an AI engineer working across generative and physical AI. I started out in <strong>generative AI</strong> — building a telephone voice agent on <strong>AWS (Amazon Connect, Lex, Lambda)</strong> backed by <strong>Claude on Bedrock</strong>, and a <strong>Google Agent Payments Protocol (AP2)</strong> demo — which got me hooked on shipping AI that interacts with the real world.</p>
-          <p>From there I moved into <strong>physical AI</strong>, and today my focus is the <strong>Unitree G1</strong>: I own the full manipulation pipeline — data collection, teleoperation, data cleaning, imitation and reinforcement learning, all the way to deploying policies on the real robot.</p>
-          <p>Most recently I've been building an end-to-end <strong>pick-and-place</strong> pipeline: collecting demonstrations, training <strong>VLA models (π0.5)</strong> and imitation-learning policies, and validating them through sim-to-sim and sim-to-real transfer in <strong>Isaac Lab</strong> and <strong>MuJoCo</strong>.</p>        </div>
+          <p>I'm an AI engineer working across generative and physical AI. I started out in <strong>generative AI</strong> — building a <strong>Google Agent Payments Protocol (AP2)</strong> agentic-commerce demo with CrewAI merchant agents, along with an AWS-based voice agent — which got me hooked on shipping AI that acts in the real world.</p>
+          <p>That led me to <strong>physical AI</strong>, my current role: teaching the <strong>Unitree G1</strong> humanoid real-world skills. I own the full manipulation pipeline — data collection, teleoperation, data cleaning, imitation and reinforcement learning (<strong>ACT, Diffusion Policy, π0.5, GR00T</strong>), through to deploying policies on the real robot via sim-to-sim and sim-to-real transfer in <strong>Isaac Lab</strong> and <strong>MuJoCo</strong>.</p>
+          <p>Outside work, I build for fun: a personal <strong>multi-agent debate engine</strong> on <strong>LangGraph</strong>, where pro/con agents argue a topic to a judged conclusion over a local <strong>RAG</strong> pipeline — my own playground for agent orchestration, checkpointing, and state management.</p>
+        </div>
         <div class="facts">
           <div class="f"><div class="fk">Role</div><div class="fv">AI / Robotics Engineer</div></div>
           <div class="f"><div class="fk">Based in</div><div class="fv">Tokyo, Japan</div></div>
@@ -363,13 +411,13 @@
         <div class="skill-block">
           <div class="label">// Programming</div>
           <div class="chips">
-            <span class="chip">Python</span><span class="chip">C++</span><span class="chip">LibTorch</span><span class="chip">Bash</span><span class="chip">Git</span>
+            <span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">LibTorch</span><span class="chip">HTML / CSS</span><span class="chip">Bash</span><span class="chip">Git</span>
           </div>
         </div>
         <div class="skill-block">
           <div class="label">// AI &amp; ML</div>
           <div class="chips">
-            <span class="chip">PyTorch</span><span class="chip">Reinforcement Learning</span><span class="chip">Imitation Learning</span><span class="chip">ACT</span><span class="chip">Diffusion Policy</span><span class="chip">π0 / π0.5</span><span class="chip">GR00T</span><span class="chip">VLA</span>
+            <span class="chip">PyTorch</span><span class="chip">LangGraph</span><span class="chip">CrewAI</span><span class="chip">Reinforcement Learning</span><span class="chip">Imitation Learning</span><span class="chip">ACT</span><span class="chip">Diffusion Policy</span><span class="chip">π0 / π0.5</span><span class="chip">GR00T</span><span class="chip">VLA</span>
           </div>
         </div>
         <div class="skill-block">
@@ -381,7 +429,19 @@
         <div class="skill-block">
           <div class="label">// Cloud &amp; Infra</div>
           <div class="chips">
-            <span class="chip">AWS EC2</span><span class="chip">Google Cloud</span><span class="chip">Docker</span><span class="chip">NVIDIA GPU</span><span class="chip">Conda</span>
+            <span class="chip">AWS</span><span class="chip">Google Cloud</span><span class="chip">Docker</span><span class="chip">NVIDIA GPU</span><span class="chip">Conda</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="label">// Languages</div>
+          <div class="chips">
+            <span class="chip">日本語 — JLPT N1</span><span class="chip">English — TOEFL 105 · TOEIC 920</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="label">// Certifications</div>
+          <div class="chips">
+            <span class="chip">Google Cloud — Generative AI Leader</span><span class="chip">Google Cloud — Associate Data Practitioner</span><span class="chip">Databricks — Generative AI Engineer</span>
           </div>
         </div>
       </div>
@@ -407,7 +467,7 @@
         <div class="domain">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div>
           <h3>Generative AI</h3>
-          <p>LLM-based multi-agent systems and vision-language-action models for embodied tasks.</p>
+          <p>LLM multi-agent systems with LangGraph, CrewAI &amp; the LangChain ecosystem — RAG pipelines, prompt engineering, and LangSmith-style tracing for production agents.</p>
         </div>
         <div class="domain">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M9 9V6a3 3 0 0 1 6 0v3M9 18v2M15 18v2"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/></svg></div>
@@ -418,13 +478,13 @@
     </div>
   </section>
 
-<!-- PROJECTS -->
+  <!-- PROJECTS -->
   <section id="projects" class="divider">
     <div class="wrap reveal">
       <span class="eyebrow">Selected work</span>
       <h2 class="section-title">Projects</h2>
       <div class="projects">
- 
+
         <!-- Project 1 : Google AP2 agentic commerce -->
         <article class="project">
           <div class="cover">
@@ -439,13 +499,13 @@
               <span class="chip">Google AP2</span><span class="chip">CrewAI</span><span class="chip">A2A</span><span class="chip">Python</span><span class="chip">Docker</span>
             </div>
             <div class="links">
-              <a href="https://github.com/google-agentic-commerce/AP2" target="_blank" rel="noopener">↗ AP2 protocol</a>
+              <a class="live" href="https://github.com/google-agentic-commerce/AP2" target="_blank" rel="noopener"><span class="arr">↗</span> AP2 protocol</a>
               <!-- TODO: add your fork / demo link if public -->
               <a href="#">▶ Demo</a>
             </div>
           </div>
         </article>
- 
+
         <!-- Project 2 : LangGraph debate agents (personal) -->
         <article class="project">
           <div class="cover">
@@ -460,12 +520,12 @@
               <span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">FastAPI · SSE</span><span class="chip">Angular</span>
             </div>
             <div class="links">
-              <!-- TODO: add your repo link -->
+              <!-- TODO: add your repo link, then add class="live" -->
               <a href="#">↗ Code</a><a href="#">▶ Demo</a>
             </div>
           </div>
         </article>
- 
+
         <!-- Project 3 : AWS contact-center voice agent -->
         <article class="project">
           <div class="cover">
@@ -484,7 +544,7 @@
             </div>
           </div>
         </article>
- 
+
         <!-- Project 4 : Humanoid manipulation -->
         <article class="project">
           <div class="cover">
@@ -504,7 +564,7 @@
             </div>
           </div>
         </article>
- 
+
         <!-- Project 5 : Master's thesis (full-width research card) -->
         <article class="project wide">
           <div class="cover">
@@ -520,15 +580,15 @@
               <span class="chip">Computer Vision</span><span class="chip">CNN</span><span class="chip">DeepXplore</span><span class="chip">DL Testing</span><span class="chip">PyTorch</span>
             </div>
             <div class="links">
-              <a href="https://www.jstage.jst.go.jp/article/fose/31/0/31_225/_article/-char/ja/" target="_blank" rel="noopener">↗ Paper (J-STAGE)</a>
+              <a class="live" href="https://www.jstage.jst.go.jp/article/fose/31/0/31_225/_article/-char/ja/" target="_blank" rel="noopener"><span class="arr">↗</span> Paper (J-STAGE)</a>
             </div>
           </div>
         </article>
- 
+
       </div>
     </div>
   </section>
-  
+
   <!-- RESUME -->
   <section id="resume" class="divider">
     <div class="wrap reveal">
@@ -539,23 +599,27 @@
           <div class="item">
             <div class="when">CURRENT</div>
             <div class="what">AI / Robotics Engineer</div>
-            <!-- TODO: confirm how you want your employer shown publicly -->
-            <div class="where" style="color:var(--muted)">Humanoid manipulation &amp; sim-to-real — Tokyo</div>
+            <div class="where" style="color:var(--muted)">Deloitte — Humanoid manipulation &amp; sim-to-real · Tokyo · 2025 – present</div>
           </div>
           <div class="item">
             <div class="when">PROJECT</div>
-            <div class="what">VideoMimic — G1 Locomotion</div>
-            <div class="where" style="color:var(--muted)">Real2Sim → RL training → sim2sim → C++ sim2real deployment</div>
+            <div class="what">Agentic Payments — Google AP2 Demo</div>
+            <div class="where" style="color:var(--muted)">CrewAI merchant agents on Google's Agent Payments Protocol</div>
           </div>
           <div class="item">
-            <div class="when">FOUNDATION</div>
-            <div class="what">Generative AI &amp; Quant Research</div>
-            <div class="where" style="color:var(--muted)">Multi-agent systems, systematic trading</div>
+            <div class="when">PROJECT</div>
+            <div class="what">AI Voice Agent — Home Repair Services</div>
+            <div class="where" style="color:var(--muted)">Amazon Connect · Lambda · Bedrock (Claude) contact-center demo</div>
+          </div>
+          <div class="item">
+            <div class="when">PERSONAL</div>
+            <div class="what">Multi-Agent Debate Engine</div>
+            <div class="where" style="color:var(--muted)">LangGraph orchestration · RAG · FastAPI SSE</div>
           </div>
           <div class="item">
             <div class="when">ACADEMIC</div>
-            <div class="what">Computer Vision Research</div>
-            <div class="where" style="color:var(--muted)">CNN-based research <!-- TODO: add school / year --></div>
+            <div class="what">Waseda University — M.Eng. (2024)</div>
+            <div class="where" style="color:var(--muted)">Neuron-coverage-guided test generation for CNNs · published at FOSE</div>
           </div>
         </div>
         <div>
@@ -563,8 +627,9 @@
           <!-- TODO: replace href with your résumé PDF -->
           <a href="#" class="btn btn-solid" style="font-size:14px;padding:12px 20px">Download résumé (PDF) ↓</a>
           <div style="margin-top:24px" class="chips">
+            <span class="chip">Google Cloud — Generative AI Leader</span>
             <span class="chip">Google Cloud — Associate Data Practitioner</span>
-            <!-- TODO: add / remove certifications -->
+            <span class="chip">Databricks — Generative AI Engineer</span>
           </div>
         </div>
       </div>
@@ -578,10 +643,9 @@
       <h2>Let's build something.</h2>
       <p>Open to roles and collaborations in robotics, embodied AI, and applied machine learning.</p>
       <div class="contact-links">
-        <!-- TODO: replace all of these with your real handles -->
-        <a href="mailto:you@example.com" class="btn btn-solid">✉ Email</a>
-        <a href="https://github.com/yourname" class="btn">↗ GitHub</a>
-        <a href="https://linkedin.com/in/yourname" class="btn">↗ LinkedIn</a>
+        <a href="mailto:zy2962188543@gmail.com" class="btn btn-solid">✉ Email</a>
+        <a href="https://github.com/yong320" class="btn" target="_blank" rel="noopener">↗ GitHub</a>
+        <a href="https://www.linkedin.com/in/yong-zhu-27b5b9271/" class="btn" target="_blank" rel="noopener">↗ LinkedIn</a>
       </div>
     </div>
   </section>
