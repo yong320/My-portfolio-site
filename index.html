@@ -418,89 +418,117 @@
     </div>
   </section>
 
-  <!-- PROJECTS -->
+<!-- PROJECTS -->
   <section id="projects" class="divider">
     <div class="wrap reveal">
       <span class="eyebrow">Selected work</span>
       <h2 class="section-title">Projects</h2>
       <div class="projects">
-
-        <!-- Project 1 -->
+ 
+        <!-- Project 1 : Google AP2 agentic commerce -->
         <article class="project">
           <div class="cover">
-            <!-- TODO: replace with a real screenshot (e.g. Isaac Lab viewport / G1) -->
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M9 9V6a3 3 0 0 1 6 0v3M9 18v2M15 18v2"/></svg>
-            <span class="ph">/projects/g1-manipulation.png</span>
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.5l3.5 8M16.5 7.5L13 15.5M8 6h8"/></svg>
+            <span class="ph">/projects/ap2-commerce.png</span>
           </div>
           <div class="body">
-            <span class="tag">Physical AI · <span class="real">sim2real ✓</span></span>
-            <h3>Humanoid Manipulation — Unitree G1</h3>
-            <p>End-to-end pick-and-place pipeline: demonstration collection, VLA &amp; imitation-learning policy training (π0.5, ACT, Diffusion), and sim-to-real transfer with the Inspire dexterous hand.</p>
+            <span class="tag">Client work · Multi-Agent Commerce</span>
+            <h3>Agentic Payments — Google AP2 Demo</h3>
+            <p>Extended Google's open-source <strong>Agent Payments Protocol (AP2)</strong> into a working agentic-commerce demo: three <strong>CrewAI</strong> merchant agents representing competing vendors negotiate with a shopping agent to match a customer with the right product, then settle payment through AP2's mandate-based flow.</p>
             <div class="stack chips">
-              <span class="chip">Isaac Lab</span><span class="chip">LeRobot</span><span class="chip">π0.5</span><span class="chip">ROS2</span><span class="chip">PyTorch</span>
+              <span class="chip">Google AP2</span><span class="chip">CrewAI</span><span class="chip">A2A</span><span class="chip">Python</span><span class="chip">Docker</span>
             </div>
             <div class="links">
-              <!-- TODO: add real links -->
+              <a href="https://github.com/google-agentic-commerce/AP2" target="_blank" rel="noopener">↗ AP2 protocol</a>
+              <!-- TODO: add your fork / demo link if public -->
+              <a href="#">▶ Demo</a>
+            </div>
+          </div>
+        </article>
+ 
+        <!-- Project 2 : LangGraph debate agents (personal) -->
+        <article class="project">
+          <div class="cover">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><path d="M8 9h8M8 13h5"/><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            <span class="ph">/projects/debate-agents.png</span>
+          </div>
+          <div class="body">
+            <span class="tag">Personal project · LangGraph</span>
+            <h3>Multi-Agent Debate Engine</h3>
+            <p>Pro/con agents debate a topic under <strong>LangGraph</strong> orchestration and converge on a judged conclusion — migrated from CrewAI to LangGraph for deterministic control flow and engine-level checkpointing. <strong>RAG</strong> grounding with local BGE-M3 embeddings + ChromaDB; token streaming via FastAPI SSE. Backend complete; roadmap: Angular frontend and a marketing multi-agent app on the same graph framework.</p>
+            <div class="stack chips">
+              <span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">FastAPI · SSE</span><span class="chip">Angular</span>
+            </div>
+            <div class="links">
+              <!-- TODO: add your repo link -->
               <a href="#">↗ Code</a><a href="#">▶ Demo</a>
             </div>
           </div>
         </article>
-
-        <!-- Project 2 -->
+ 
+        <!-- Project 3 : AWS contact-center voice agent -->
         <article class="project">
           <div class="cover">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.5l3.5 8M16.5 7.5L13 15.5M8 6h8"/></svg>
-            <span class="ph">/projects/multi-agent.png</span>
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.22a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="ph">/projects/voice-agent.png</span>
           </div>
           <div class="body">
-            <span class="tag">Generative AI</span>
-            <h3>AWS Multi-Agent System</h3>
-            <p><!-- TODO: describe in 2 sentences. What problem? What did the agents do? What was the result? -->Multi-agent LLM system on AWS that coordinates specialized agents to automate a multi-step workflow.</p>
+            <span class="tag">Client work · Contact Center AI</span>
+            <h3>AI Voice Agent — Home Repair Services</h3>
+            <p>Conversational customer-service demo for a home renovation business: an LLM-powered phone agent on <strong>Amazon Connect</strong> answers questions about household equipment repairs and books on-site service visits, with <strong>Lambda</strong> orchestrating dialog state, an LLM backend (Bedrock / Claude), and scheduling integrations.</p>
             <div class="stack chips">
-              <span class="chip">AWS</span><span class="chip">LLM Agents</span><span class="chip">Python</span>
+              <span class="chip">Amazon Connect</span><span class="chip">AWS Lambda</span><span class="chip">Bedrock · Claude</span><span class="chip">Prompt Engineering</span>
             </div>
-            <div class="links"><a href="#">↗ Code</a><a href="#">▶ Demo</a></div>
+            <div class="links">
+              <a href="#">▶ Demo</a>
+            </div>
           </div>
         </article>
-
-        <!-- Project 3 -->
+ 
+        <!-- Project 4 : Humanoid manipulation -->
         <article class="project">
           <div class="cover">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><path d="M3 18l5-6 4 3 6-9"/><path d="M3 21h18"/><path d="M18 6l3 0 0 3"/></svg>
-            <span class="ph">/projects/quant.png</span>
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M9 9V6a3 3 0 0 1 6 0v3M9 18v2M15 18v2"/></svg>
+            <span class="ph">/projects/g1-manipulation.png</span>
           </div>
           <div class="body">
-            <span class="tag">Quantitative Research</span>
-            <h3>Quant &amp; Options Strategies</h3>
-            <p><!-- TODO: 2 sentences. Markets? Approach (backtesting / signals)? Any measurable outcome? -->Backtested options and equity strategies on Japanese securities, with a focus on systematic signal research.</p>
+            <span class="tag">Client work · Physical AI · <span class="real">sim2real ✓</span></span>
+            <h3>Humanoid Manipulation — Unitree G1</h3>
+            <p>Own the policy side of a full data-collection → training → deployment pipeline for humanoid manipulation. Fine-tune and benchmark imitation-learning and VLA policies (<strong>ACT, Diffusion Policy, π0.5, GR00T</strong>) to tailor commercially viable skills, validated through sim-to-sim and sim-to-real transfer.</p>
             <div class="stack chips">
-              <span class="chip">Python</span><span class="chip">Backtesting</span><span class="chip">Pandas</span>
+              <span class="chip">Isaac Lab</span><span class="chip">LeRobot</span><span class="chip">π0.5 · GR00T</span><span class="chip">PyTorch</span><span class="chip">ROS2</span>
             </div>
-            <div class="links"><a href="#">↗ Code</a><a href="#">↗ Write-up</a></div>
+            <div class="links">
+              <!-- TODO: add real links -->
+              <a href="#">▶ Demo</a>
+            </div>
           </div>
         </article>
-
-        <!-- Project 4 -->
-        <article class="project">
+ 
+        <!-- Project 5 : Master's thesis (full-width research card) -->
+        <article class="project wide">
           <div class="cover">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            <span class="ph">/projects/cnn-research.png</span>
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4"/></svg>
+            <span class="ph">/projects/thesis-coverage.png</span>
           </div>
           <div class="body">
-            <span class="tag">Deep Learning · Research</span>
-            <h3>CNN Research</h3>
-            <p><!-- TODO: 2 sentences. What was the task / dataset? What did the CNN achieve? Link the paper. -->Convolutional neural network research for [your task]; published / presented as part of earlier academic work.</p>
+            <span class="tag">Research · Published (FOSE)</span>
+            <h3>Neuron-Coverage-Guided Test Generation for Vision Models</h3>
+            <p class="subtitle-jp">各層ニューロンカバレッジに基づくテストケース自動生成手法</p>
+            <p>Master's thesis on testing the robustness of deep image-recognition models. Improved the <strong>DeepXplore</strong> algorithm with per-layer neuron-coverage guidance to automatically generate test cases that expose failure modes in CNNs — surfacing robustness defects that standard test suites miss.</p>
             <div class="stack chips">
-              <span class="chip">PyTorch</span><span class="chip">CNN</span><span class="chip">Computer Vision</span>
+              <span class="chip">Computer Vision</span><span class="chip">CNN</span><span class="chip">DeepXplore</span><span class="chip">DL Testing</span><span class="chip">PyTorch</span>
             </div>
-            <div class="links"><a href="#">↗ Paper</a><a href="#">↗ Code</a></div>
+            <div class="links">
+              <a href="https://www.jstage.jst.go.jp/article/fose/31/0/31_225/_article/-char/ja/" target="_blank" rel="noopener">↗ Paper (J-STAGE)</a>
+            </div>
           </div>
         </article>
-
+ 
       </div>
     </div>
   </section>
-
+  
   <!-- RESUME -->
   <section id="resume" class="divider">
     <div class="wrap reveal">
