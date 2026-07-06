@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>朱勇（Zhu Yong）— AIエンジニア</title>
+<meta name="description" content="ヒューマノイドロボット制御・マニピュレーション方策学習・sim-to-real転移に取り組むAIエンジニア。東京在住。" />
+<link rel="alternate" hreflang="en" href="index.html" />
+<link rel="alternate" hreflang="ja" href="ja.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0A0E12;
+    --surface:#121922;
+    --surface-2:#18212C;
+    --line:#232E3B;
+    --text:#E7EDF3;
+    --muted:#8595A6;
+    --teal:#4FD6C4;     /* signal / "sim" */
+    --coral:#FF8A5C;    /* used sparingly / "real" */
+    --display:"Bricolage Grotesque","Noto Sans JP",sans-serif;
+    --body:"Inter","Noto Sans JP",system-ui,sans-serif;
+    --mono:"JetBrains Mono","Noto Sans JP",ui-monospace,monospace;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:radial-gradient(rgba(79,214,196,.05) 1px,transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 0%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 0%,transparent 75%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+  /* ---- type ---- */
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--teal);display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:"";width:18px;height:1px;background:var(--teal);display:inline-block}
+  h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.2;letter-spacing:-0.01em}
+  .section-title{font-size:clamp(24px,3.6vw,36px);margin:14px 0 28px}
+  p{color:var(--muted)}
+  p strong, p b{color:var(--text);font-weight:600}
+
+  /* ---- nav ---- */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:rgba(10,14,18,.72);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.04em}
+  .brand span{color:var(--teal)}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-size:14px;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .btn{
+    font-family:var(--mono);font-size:13px;letter-spacing:.03em;
+    padding:9px 16px;border:1px solid var(--line);border-radius:8px;
+    color:var(--text);transition:all .2s;display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:transparent
+  }
+  .btn:hover{border-color:var(--teal);color:var(--teal)}
+  .btn-solid{background:var(--teal);color:#06231f;border-color:var(--teal);font-weight:600}
+  .btn-solid:hover{background:#62e6d4;color:#06231f}
+  .hamburger{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:6px}
+
+  /* ---- language toggle ---- */
+  .lang-toggle{
+    display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    font-family:var(--mono);font-size:12px;letter-spacing:.03em;
+  }
+  .lang-toggle a{padding:7px 13px;color:var(--muted);transition:color .2s,background .2s}
+  .lang-toggle a:hover{color:var(--text)}
+  .lang-toggle a.active{background:rgba(79,214,196,.1);color:var(--teal);pointer-events:none}
+  .lang-toggle a + a{border-left:1px solid var(--line)}
+
+  /* ---- hero ---- */
+  .hero{padding:100px 0 80px}
+  .hero h1{font-size:clamp(44px,8vw,84px);font-weight:800;margin:18px 0 0;line-height:1.05;letter-spacing:-0.02em}
+  .hero .name-jp{font-family:var(--mono);color:var(--muted);font-size:16px;font-weight:400;letter-spacing:.1em}
+  .hero .tagline{font-size:clamp(17px,2.4vw,22px);color:var(--text);margin-top:18px;font-weight:500}
+  .hero .tagline .accent{color:var(--teal)}
+  .hero .lead{max-width:560px;margin-top:18px;font-size:16px}
+  .hero-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+
+  /* telemetry strip — the signature */
+  .telemetry{
+    margin-top:40px;border:1px solid var(--line);border-radius:10px;
+    background:linear-gradient(180deg,var(--surface),rgba(18,25,34,.4));
+    font-family:var(--mono);font-size:12.5px;overflow:hidden
+  }
+  .telemetry .row{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .telemetry .row:last-child{border-bottom:none}
+  .telemetry .cell{padding:11px 16px;border-right:1px solid var(--line);flex:1;min-width:160px}
+  .telemetry .cell:last-child{border-right:none}
+  .telemetry .k{color:var(--muted);letter-spacing:.12em;font-size:10.5px;text-transform:uppercase}
+  .telemetry .v{color:var(--text);margin-top:3px}
+  .telemetry .v .dot{color:var(--teal)}
+  .cursor{display:inline-block;width:8px;height:14px;background:var(--teal);margin-left:2px;
+    transform:translateY(2px);animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---- generic section ---- */
+  section{padding:80px 0;position:relative;z-index:1}
+  .divider{border-top:1px solid var(--line)}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+  .about-grid p{font-size:16px;margin-bottom:16px}
+  .facts{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+  .facts .f{padding:16px 20px;border-bottom:1px solid var(--line)}
+  .facts .f:last-child{border-bottom:none}
+  .facts .fk{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+  .facts .fv{margin-top:4px;color:var(--text);font-size:15px}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .skill-block{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--surface)}
+  .skill-block .label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:var(--mono);font-size:12.5px;padding:5px 11px;border:1px solid var(--line);
+    border-radius:6px;color:var(--text);background:var(--surface-2)}
+
+  /* domains */
+  .domains{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .domain{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--surface);
+    transition:transform .25s,border-color .25s}
+  .domain:hover{transform:translateY(-4px);border-color:var(--teal)}
+  .domain .ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:rgba(79,214,196,.1);color:var(--teal);margin-bottom:18px}
+  .domain h3{font-size:20px}
+  .domain p{margin-top:8px;font-size:14.5px}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .project{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+  .project:hover{transform:translateY(-4px);border-color:var(--teal)}
+  .project .cover{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;
+    background:linear-gradient(135deg,var(--surface-2),#0e1620);border-bottom:1px solid var(--line)}
+  .project .cover .ph{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.12em;
+    position:absolute;bottom:12px;left:14px}
+  .project .cover svg{opacity:.7}
+  .project .body{padding:22px;display:flex;flex-direction:column;flex:1}
+  .project .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .project .tag.real{color:var(--coral)}
+  .project h3{font-size:19px;margin:8px 0 10px}
+  .project p{font-size:14.5px;flex:1}
+  .project .stack{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+  .project .stack .chip{font-size:11.5px;padding:4px 9px}
+  .project .links{display:flex;gap:10px;margin-top:auto;align-items:center}
+  .project .links a{font-family:var(--mono);font-size:12.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;transition:color .2s}
+  .project .links a:hover{color:var(--teal)}
+  /* placeholder links (no real URL yet) */
+  .project .links a[href="#"]{opacity:.45;pointer-events:none}
+  /* live link — has a real destination */
+  .project .links a.live{
+    color:var(--teal);
+    padding:5px 11px;
+    border:1px solid rgba(79,214,196,.35);border-radius:7px;
+    background:rgba(79,214,196,.06);
+    transition:border-color .2s,background .2s,box-shadow .2s;
+  }
+  .project .links a.live:hover{
+    border-color:var(--teal);
+    background:rgba(79,214,196,.12);
+    box-shadow:0 0 14px -6px rgba(79,214,196,.55);
+  }
+  .project .links a.live .arr{display:inline-block;transition:transform .2s}
+  .project .links a.live:hover .arr{transform:translate(2px,-2px)}
+  /* full-width research card (thesis) */
+  .project.wide{grid-column:1 / -1;flex-direction:row}
+  .project.wide .cover{width:34%;min-height:100%;aspect-ratio:auto;border-bottom:none;border-right:1px solid var(--line)}
+  .project.wide .body{flex:1}
+  .project .subtitle-en{font-family:var(--mono);font-size:12px;color:var(--muted);margin:-4px 0 10px;letter-spacing:.02em}
+
+  /* resume */
+  .resume-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .timeline .item{border-left:1px solid var(--line);padding:0 0 22px 22px;position:relative}
+  .timeline .item:last-child{padding-bottom:0}
+  .timeline .item::before{content:"";position:absolute;left:-4.5px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  .timeline .when{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+  .timeline .what{color:var(--text);font-weight:600;margin-top:2px}
+  .timeline .where{font-size:14px}
+
+  /* contact */
+  .contact{text-align:center;padding:96px 0}
+  .contact h2{font-size:clamp(28px,4.6vw,46px);font-weight:800}
+  .contact p{max-width:480px;margin:18px auto 32px;font-size:16px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line);padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  footer .brand{font-size:13px}
+  footer .meta{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---- hero avatar ---- */
+  .hero-top{display:flex;gap:52px;align-items:center;justify-content:space-between}
+  .hero-intro{flex:1;min-width:0}
+  .hero-avatar{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .avatar-frame{
+    position:relative;width:230px;height:230px;border-radius:22px;overflow:hidden;
+    border:1px solid var(--line);
+    background:linear-gradient(150deg,var(--surface-2),#0e1620);
+    box-shadow:0 0 0 1px rgba(79,214,196,.06),0 24px 60px -28px rgba(0,0,0,.8)
+  }
+  .avatar-frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .avatar-fallback{
+    display:none;width:100%;height:100%;align-items:center;justify-content:center;
+    font-family:var(--display);font-weight:800;font-size:74px;color:var(--teal);
+    background:radial-gradient(circle at 50% 35%,rgba(79,214,196,.12),transparent 70%)
+  }
+  .avatar-fallback span{color:var(--text);opacity:.85}
+  /* viewfinder corner brackets — matches the control-panel vibe */
+  .avatar-frame::before,.avatar-frame::after{content:"";position:absolute;width:20px;height:20px;pointer-events:none;z-index:2}
+  .avatar-frame::before{top:10px;left:10px;border-top:2px solid var(--teal);border-left:2px solid var(--teal)}
+  .avatar-frame::after{bottom:10px;right:10px;border-bottom:2px solid var(--teal);border-right:2px solid var(--teal)}
+  .avatar-cap{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+
+  /* ---- AI chat widget ---- */
+  .chat-launcher{
+    position:fixed;right:22px;bottom:22px;z-index:100;
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+    font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.03em;
+    padding:12px 18px;border-radius:999px;border:1px solid var(--teal);
+    background:var(--teal);color:#06231f;
+    box-shadow:0 14px 36px -10px rgba(79,214,196,.5);transition:transform .2s,box-shadow .2s
+  }
+  .chat-launcher:hover{transform:translateY(-2px);box-shadow:0 18px 44px -10px rgba(79,214,196,.65)}
+  .chat-launcher svg{width:18px;height:18px}
+  .chat-launcher.hidden{display:none}
+
+  .chat-panel{
+    position:fixed;right:22px;bottom:22px;z-index:101;
+    width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 100px);
+    display:none;flex-direction:column;overflow:hidden;
+    border:1px solid var(--line);border-radius:16px;background:var(--surface);
+    box-shadow:0 30px 80px -24px rgba(0,0,0,.85)
+  }
+  .chat-panel.open{display:flex;animation:chatIn .22s ease}
+  @keyframes chatIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .chat-head{display:flex;align-items:center;justify-content:space-between;
+    padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .chat-title{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--text);display:flex;align-items:center;gap:8px}
+  .chat-title .dot{color:var(--teal);font-size:10px}
+  .chat-title small{color:var(--muted);font-weight:400;letter-spacing:0}
+  .chat-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px;line-height:1}
+  .chat-close:hover{color:var(--text)}
+  .chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:85%;font-size:14px;line-height:1.6;padding:10px 13px;border-radius:12px;white-space:pre-wrap}
+  .msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-bottom-left-radius:4px}
+  .msg.user{align-self:flex-end;background:var(--teal);color:#06231f;border-bottom-right-radius:4px;font-weight:500}
+  .chat-suggest{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px}
+  .chat-suggest .s{font-family:var(--mono);font-size:11.5px;padding:6px 10px;border:1px solid var(--line);
+    border-radius:8px;color:var(--muted);background:var(--surface-2);cursor:pointer;transition:all .2s}
+  .chat-suggest .s:hover{border-color:var(--teal);color:var(--teal)}
+  .chat-input{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:var(--surface-2)}
+  .chat-input input{flex:1;background:var(--ink);border:1px solid var(--line);border-radius:9px;
+    color:var(--text);font-family:var(--body);font-size:14px;padding:10px 12px;outline:none}
+  .chat-input input:focus{border-color:var(--teal)}
+  .chat-input button{flex-shrink:0;width:40px;border:none;border-radius:9px;background:var(--teal);color:#06231f;
+    font-size:17px;font-weight:700;cursor:pointer;transition:background .2s}
+  .chat-input button:hover{background:#62e6d4}
+
+  @media (max-width:780px){
+    .hero-top{flex-direction:column-reverse;align-items:flex-start;gap:28px}
+    .avatar-frame{width:128px;height:128px;border-radius:18px}
+    .avatar-fallback{font-size:44px}
+    .chat-panel{right:12px;left:12px;bottom:12px;width:auto;height:72vh}
+    .chat-launcher{right:14px;bottom:14px}
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width:780px){
+    .nav-links{position:fixed;inset:64px 0 auto 0;background:var(--ink);flex-direction:column;
+      align-items:flex-start;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line);display:none}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 0;width:100%;border-bottom:1px solid var(--line);font-size:16px}
+    .nav-links .btn{margin-top:14px}
+    .nav-links .lang-toggle{margin-top:14px}
+    .nav-links .lang-toggle a{padding:8px 16px;width:auto;border-bottom:none;font-size:13px}
+    .hamburger{display:block}
+    .about-grid,.skills-grid,.domains,.projects,.resume-grid{grid-template-columns:1fr}
+    .project.wide{flex-direction:column}
+    .project.wide .cover{width:100%;aspect-ratio:16/9;border-right:none;border-bottom:1px solid var(--line)}
+    .telemetry .cell{border-right:none;border-bottom:1px solid var(--line)}
+    .telemetry .row{flex-direction:column}
+    .telemetry .row:last-child .cell:last-child{border-bottom:none}
+    section{padding:64px 0}
+    .hero{padding:64px 0 56px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">ZHU<span>.</span>YONG</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">自己紹介</a>
+      <a href="#domains">AI領域</a>
+      <a href="#projects">プロジェクト</a>
+      <a href="#resume">経歴</a>
+      <div class="lang-toggle" aria-label="Language">
+        <a href="index.html" hreflang="en">EN</a>
+        <a href="ja.html" class="active" aria-current="page">日本語</a>
+      </div>
+      <!-- TODO: replace href with your real résumé PDF (e.g. /resume.pdf) -->
+      <a href="#" class="btn btn-solid">履歴書 ↓</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="メニュー">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="hero-intro">
+          <span class="eyebrow">AI Engineer · Tokyo, JP</span>
+          <p class="name-jp">朱勇 / Zhu Yong</p>
+          <h1>Yong Zhu</h1>
+          <p class="tagline"><span class="accent">Physical AI</span> と <span class="accent">Generative AI</span> — シミュレーションから現実世界へ。</p>
+          <p class="lead">生成AIとフィジカルAIを横断して開発しています。私の歩みはこの分野の進化そのものです — シングルエージェントからマルチエージェント、Agentic AI、そして現在の Unitree G1 でのフィジカルAIへ。AGIは人々の生活を確かに良くすると信じています。この技術を学び、作り、そして何より現実世界に実装して、目に見える価値を届けることに情熱を注いでいます。</p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-solid">プロジェクトを見る</a>
+            <button class="btn" id="chatOpenHero">✦ AIに質問する</button>
+          </div>
+        </div>
+        <div class="hero-avatar">
+          <div class="avatar-frame">
+            <!-- TODO: replace src with your photo, e.g. avatar.jpg or /me.jpg -->
+            <img src="avatar.jpg" alt="朱勇"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="avatar-fallback">朱<span>勇</span></div>
+          </div>
+          <div class="avatar-cap">// portrait</div>
+        </div>
+      </div>
+
+      <div class="telemetry">
+        <div class="row">
+          <div class="cell"><div class="k">Status</div><div class="v"><span class="dot">●</span> 新しい機会を模索中</div></div>
+          <div class="cell"><div class="k">Location</div><div class="v">Tokyo, JP</div></div>
+          <div class="cell"><div class="k">Languages</div><div class="v">日本語 · 中文 · English</div></div>
+        </div>
+        <div class="row">
+          <div class="cell"><div class="k">Education</div><div class="v">早稲田大学 — 修士（2024）</div></div>
+          <div class="cell"><div class="k">Career</div><div class="v">デロイト · AIエンジニア（2025〜現在）</div></div>
+          <div class="cell"><div class="k">Focus</div><div class="v">生成AI · Physical AI</div></div>
+        </div>
+        <div class="row">
+          <div class="cell"><div class="k">Stack</div><div class="v">Isaac Lab · LeRobot · PyTorch</div></div>
+          <div class="cell"><div class="k">Domains</div><div class="v">ML · DL · GenAI · Physical AI</div></div>
+          <div class="cell"><div class="k">Certified</div><div class="v">Google Cloud × 2 · Databricks<span class="cursor"></span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="divider">
+    <div class="wrap reveal">
+      <span class="eyebrow">About</span>
+      <h2 class="section-title">シミュレーションと現実の境界に立つエンジニア</h2>
+      <div class="about-grid">
+        <div>
+          <p>生成AIとフィジカルAIを横断するAIエンジニアです。キャリアの出発点は<strong>生成AI</strong> — CrewAI のマーチャントエージェントを用いた <strong>Google Agent Payments Protocol (AP2)</strong> のエージェンティックコマースデモや、AWSベースの音声エージェントの開発を通じて、「現実世界で動くAI」を届けることに魅了されました。</p>
+          <p>その延長線上にあるのが現職の<strong>フィジカルAI</strong>です。ヒューマノイド <strong>Unitree G1</strong> に現実世界のスキルを教えること — データ収集、遠隔操作、データクリーニング、模倣学習・強化学習（<strong>ACT, Diffusion Policy, π0.5, GR00T</strong>）から、<strong>Isaac Lab</strong> と <strong>MuJoCo</strong> での sim-to-sim / sim-to-real 検証を経て実機デプロイまで、マニピュレーションのパイプライン全体を担当しています。</p>
+          <p>業務外では趣味の開発として、<strong>LangGraph</strong> 上の<strong>マルチエージェント・ディベートエンジン</strong>を制作中。賛成・反対のエージェントがローカル <strong>RAG</strong> パイプラインを根拠に議論し、判定エージェントが結論を導きます — エージェントのオーケストレーション、チェックポイント、状態管理の実験場です。</p>
+        </div>
+        <div class="facts">
+          <div class="f"><div class="fk">Role</div><div class="fv">AI / ロボティクスエンジニア</div></div>
+          <div class="f"><div class="fk">Based in</div><div class="fv">東京</div></div>
+          <div class="f"><div class="fk">Languages</div><div class="fv">日本語 · 中国語 · 英語</div></div>
+          <div class="f"><div class="fk">Working on</div><div class="fv">ヒューマノイドマニピュレーション &amp; sim-to-real</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="divider">
+    <div class="wrap reveal">
+      <span class="eyebrow">Skills</span>
+      <h2 class="section-title">技術スタック</h2>
+      <div class="skills-grid">
+        <div class="skill-block">
+          <div class="label">// Programming</div>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">C / C++</span><span class="chip">LibTorch</span><span class="chip">HTML / CSS</span><span class="chip">Bash</span><span class="chip">Git</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="label">// AI &amp; ML</div>
+          <div class="chips">
+            <span class="chip">PyTorch</span><span class="chip">LangGraph</span><span class="chip">CrewAI</span><span class="chip">強化学習</span><span class="chip">模倣学習</span><span class="chip">ACT</span><span class="chip">Diffusion Policy</span><span class="chip">π0 / π0.5</span><span class="chip">GR00T</span><span class="chip">VLA</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="label">// Robotics &amp; Sim</div>
+          <div class="chips">
+            <span class="chip">Isaac Lab</span><span class="chip">Isaac Gym</span><span class="chip">MuJoCo</span><span class="chip">ROS / ROS2</span><span class="chip">LeRobot</span><span class="chip">Unitree G1</span><span class="chip">Sim-to-Real</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="label">// Cloud &amp; Infra</div>
+          <div class="chips">
+            <span class="chip">AWS</span><span class="chip">Google Cloud</span><span class="chip">Docker</span><span class="chip">NVIDIA GPU</span><span class="chip">Conda</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="label">// Languages</div>
+          <div class="chips">
+            <span class="chip">日本語 — JLPT N1</span><span class="chip">英語 — TOEFL 105 · TOEIC 920</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <div class="label">// Certifications</div>
+          <div class="chips">
+            <span class="chip">Google Cloud — Generative AI Leader</span><span class="chip">Google Cloud — Associate Data Practitioner</span><span class="chip">Databricks — Generative AI Engineer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI DOMAINS -->
+  <section id="domains" class="divider">
+    <div class="wrap reveal">
+      <span class="eyebrow">Expertise</span>
+      <h2 class="section-title">AI領域</h2>
+      <div class="domains">
+        <div class="domain">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></div>
+          <h3>Machine Learning</h3>
+          <p>教師あり学習から強化学習まで。特徴量パイプラインから大規模な PPO 方策学習まで対応。</p>
+        </div>
+        <div class="domain">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4"/></svg></div>
+          <h3>Deep Learning</h3>
+          <p>CNN・Transformer・拡散モデル — 学習、蒸留、エッジGPUへのデプロイまで。</p>
+        </div>
+        <div class="domain">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div>
+          <h3>Generative AI</h3>
+          <p>LangGraph・CrewAI・LangChain エコシステムによる LLM マルチエージェントシステム — RAG パイプライン、プロンプトエンジニアリング、LangSmith 系トレーシングによる本番運用。</p>
+        </div>
+        <div class="domain">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M9 9V6a3 3 0 0 1 6 0v3M9 18v2M15 18v2"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/></svg></div>
+          <h3>Physical AI</h3>
+          <p>ヒューマノイドのマニピュレーションとロコモーション — シミュレーションと実機のループを閉じる。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="divider">
+    <div class="wrap reveal">
+      <span class="eyebrow">Selected work</span>
+      <h2 class="section-title">プロジェクト</h2>
+      <div class="projects">
+
+        <!-- Project 1 : Google AP2 agentic commerce -->
+        <article class="project">
+          <div class="cover">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.5l3.5 8M16.5 7.5L13 15.5M8 6h8"/></svg>
+            <span class="ph">/projects/ap2-commerce.png</span>
+          </div>
+          <div class="body">
+            <span class="tag">業務プロジェクト · マルチエージェントコマース</span>
+            <h3>Agentic Payments — Google AP2 デモ</h3>
+            <p>Google のオープンソース <strong>Agent Payments Protocol (AP2)</strong> を拡張し、実際に動作するエージェンティックコマースのデモを構築。<strong>CrewAI</strong> で実装した3つのマーチャントエージェントが競合ベンダーとして買い物エージェントと交渉し、顧客に最適な商品を提案した上で、AP2 のマンデートベースのフローで決済まで完結します。</p>
+            <div class="stack chips">
+              <span class="chip">Google AP2</span><span class="chip">CrewAI</span><span class="chip">A2A</span><span class="chip">Python</span><span class="chip">Docker</span>
+            </div>
+            <div class="links">
+              <a class="live" href="https://github.com/google-agentic-commerce/AP2" target="_blank" rel="noopener"><span class="arr">↗</span> AP2 プロトコル</a>
+              <!-- TODO: add your fork / demo link if public -->
+              <a href="#">▶ デモ</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 : LangGraph debate agents (personal) -->
+        <article class="project">
+          <div class="cover">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><path d="M8 9h8M8 13h5"/><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            <span class="ph">/projects/debate-agents.png</span>
+          </div>
+          <div class="body">
+            <span class="tag">個人開発 · LangGraph</span>
+            <h3>マルチエージェント・ディベートエンジン</h3>
+            <p>賛成・反対のエージェントが <strong>LangGraph</strong> のオーケストレーションの下で議論し、判定エージェントが結論を導出。CrewAI から LangGraph へ移行し、決定的な制御フローとエンジンレベルのチェックポイントを実現しました。ローカル BGE-M3 埋め込み + ChromaDB による <strong>RAG</strong> グラウンディング、FastAPI SSE によるトークンストリーミング。バックエンドは完成済みで、今後は Angular フロントエンドと、同じグラフ基盤でのマーケティング向けマルチエージェントアプリを計画しています。</p>
+            <div class="stack chips">
+              <span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">FastAPI · SSE</span><span class="chip">Angular</span>
+            </div>
+            <div class="links">
+              <!-- TODO: add your repo link, then add class="live" -->
+              <a href="#">↗ コード</a><a href="#">▶ デモ</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 : AWS contact-center voice agent -->
+        <article class="project">
+          <div class="cover">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.22a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="ph">/projects/voice-agent.png</span>
+          </div>
+          <div class="body">
+            <span class="tag">業務プロジェクト · コンタクトセンターAI</span>
+            <h3>AI音声エージェント — 住宅設備修理サービス</h3>
+            <p>リフォーム事業者向けのカスタマーサービスデモ。<strong>Amazon Connect</strong> 上の LLM 電話エージェントが住宅設備の修理に関する問い合わせに回答し、訪問サービスの予約まで対応します。<strong>Lambda</strong> が対話状態、LLM バックエンド（Bedrock / Claude）、予約システム連携をオーケストレーションします。</p>
+            <div class="stack chips">
+              <span class="chip">Amazon Connect</span><span class="chip">AWS Lambda</span><span class="chip">Bedrock · Claude</span><span class="chip">Prompt Engineering</span>
+            </div>
+            <div class="links">
+              <a href="#">▶ デモ</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 : Humanoid manipulation -->
+        <article class="project">
+          <div class="cover">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M9 9V6a3 3 0 0 1 6 0v3M9 18v2M15 18v2"/></svg>
+            <span class="ph">/projects/g1-manipulation.png</span>
+          </div>
+          <div class="body">
+            <span class="tag">業務プロジェクト · Physical AI · <span class="real">sim2real ✓</span></span>
+            <h3>ヒューマノイドマニピュレーション — Unitree G1</h3>
+            <p>データ収集 → 学習 → デプロイのフルパイプラインにおいて、方策（ポリシー）側を担当。模倣学習・VLA 方策（<strong>ACT, Diffusion Policy, π0.5, GR00T</strong>）のファインチューニングとベンチマークを行い、商用に耐えるスキルへとカスタマイズ。sim-to-sim / sim-to-real 転移で検証済みです。</p>
+            <div class="stack chips">
+              <span class="chip">Isaac Lab</span><span class="chip">LeRobot</span><span class="chip">π0.5 · GR00T</span><span class="chip">PyTorch</span><span class="chip">ROS2</span>
+            </div>
+            <div class="links">
+              <!-- TODO: add real links -->
+              <a href="#">▶ デモ</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 : Master's thesis (full-width research card) -->
+        <article class="project wide">
+          <div class="cover">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.3"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4"/></svg>
+            <span class="ph">/projects/thesis-coverage.png</span>
+          </div>
+          <div class="body">
+            <span class="tag">研究 · FOSE採録</span>
+            <h3>各層ニューロンカバレッジに基づくテストケース自動生成手法</h3>
+            <p class="subtitle-en">Neuron-Coverage-Guided Test Generation for Vision Models</p>
+            <p>画像認識モデルのロバスト性テストに関する修士研究。<strong>DeepXplore</strong> アルゴリズムを層ごとのニューロンカバレッジで改良し、CNN の欠陥を露呈させるテストケースを自動生成 — 従来のテストスイートでは見逃されるロバスト性の欠陥を検出します。</p>
+            <div class="stack chips">
+              <span class="chip">Computer Vision</span><span class="chip">CNN</span><span class="chip">DeepXplore</span><span class="chip">DL Testing</span><span class="chip">PyTorch</span>
+            </div>
+            <div class="links">
+              <a class="live" href="https://www.jstage.jst.go.jp/article/fose/31/0/31_225/_article/-char/ja/" target="_blank" rel="noopener"><span class="arr">↗</span> 論文（J-STAGE）</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="divider">
+    <div class="wrap reveal">
+      <span class="eyebrow">Résumé</span>
+      <h2 class="section-title">経歴</h2>
+      <div class="resume-grid">
+        <div class="timeline">
+          <div class="item">
+            <div class="when">現在</div>
+            <div class="what">AI・ロボティクスエンジニア</div>
+            <div class="where" style="color:var(--muted)">デロイト — ヒューマノイドマニピュレーション &amp; sim-to-real · 東京 · 2025〜現在</div>
+          </div>
+          <div class="item">
+            <div class="when">プロジェクト</div>
+            <div class="what">Agentic Payments — Google AP2 デモ</div>
+            <div class="where" style="color:var(--muted)">Google Agent Payments Protocol 上の CrewAI マーチャントエージェント</div>
+          </div>
+          <div class="item">
+            <div class="when">プロジェクト</div>
+            <div class="what">AI音声エージェント — 住宅設備修理</div>
+            <div class="where" style="color:var(--muted)">Amazon Connect · Lambda · Bedrock (Claude) コンタクトセンターデモ</div>
+          </div>
+          <div class="item">
+            <div class="when">個人開発</div>
+            <div class="what">マルチエージェント・ディベートエンジン</div>
+            <div class="where" style="color:var(--muted)">LangGraph オーケストレーション · RAG · FastAPI SSE</div>
+          </div>
+          <div class="item">
+            <div class="when">学歴</div>
+            <div class="what">早稲田大学 — 修士（2024）</div>
+            <div class="where" style="color:var(--muted)">CNN向けニューロンカバレッジ誘導テスト生成 · FOSE採録</div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:16px;margin-bottom:24px">詳細な職歴・論文・資格を記載した履歴書（PDF）をご用意しています。</p>
+          <!-- TODO: replace href with your résumé PDF -->
+          <a href="#" class="btn btn-solid" style="font-size:14px;padding:12px 20px">履歴書をダウンロード (PDF) ↓</a>
+          <div style="margin-top:24px" class="chips">
+            <span class="chip">Google Cloud — Generative AI Leader</span>
+            <span class="chip">Google Cloud — Associate Data Practitioner</span>
+            <span class="chip">Databricks — Generative AI Engineer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="divider contact">
+    <div class="wrap reveal">
+      <span class="eyebrow" style="justify-content:center;display:flex">Contact</span>
+      <h2>一緒に何かを作りましょう。</h2>
+      <p>ロボティクス、Embodied AI、応用機械学習の分野でのお仕事・協業のご相談を歓迎します。</p>
+      <div class="contact-links">
+        <a href="mailto:zy2962188543@gmail.com" class="btn btn-solid">✉ メール</a>
+        <a href="https://github.com/yong320" class="btn" target="_blank" rel="noopener">↗ GitHub</a>
+        <a href="https://www.linkedin.com/in/yong-zhu-27b5b9271/" class="btn" target="_blank" rel="noopener">↗ LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">ZHU<span style="color:var(--teal)">.</span>YONG</span>
+    <span class="meta">Built in Tokyo · © 2026</span>
+  </div>
+</footer>
+
+<!-- ===== AI CHAT (frontend only — backend not wired yet) ===== -->
+<button class="chat-launcher" id="chatLauncher" aria-label="AIに質問する">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+  AIに質問
+</button>
+
+<div class="chat-panel" id="chatPanel" aria-hidden="true">
+  <div class="chat-head">
+    <div class="chat-title"><span class="dot">●</span> ASK&nbsp;ZHU <small>· AIアシスタント</small></div>
+    <button class="chat-close" id="chatClose" aria-label="閉じる">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-suggest" id="chatSuggest">
+    <span class="s">どんな仕事をしていますか？</span>
+    <span class="s">技術スタックは？</span>
+    <span class="s">プロジェクトについて教えて</span>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="経歴・スキル・プロジェクトについて質問…" autocomplete="off" />
+    <button id="chatSend" aria-label="送信">→</button>
+  </div>
+</div>
+
+<script>
+  // mobile nav
+  const burger = document.getElementById('hamburger');
+  const links = document.getElementById('navLinks');
+  burger.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ===== AI chat (frontend shell) ===== */
+  const panel   = document.getElementById('chatPanel');
+  const launcher= document.getElementById('chatLauncher');
+  const heroBtn = document.getElementById('chatOpenHero');
+  const closeBtn= document.getElementById('chatClose');
+  const body    = document.getElementById('chatBody');
+  const input   = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('chatSend');
+  const suggest = document.getElementById('chatSuggest');
+  let greeted   = false;
+
+  function addMsg(text, who){
+    const m = document.createElement('div');
+    m.className = 'msg ' + who;
+    m.textContent = text;
+    body.appendChild(m);
+    body.scrollTop = body.scrollHeight;
+    return m;
+  }
+
+  function openChat(){
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden','false');
+    launcher.classList.add('hidden');
+    if(!greeted){
+      addMsg("👋 こんにちは！Yong の AIアシスタントです。経歴・スキル・プロジェクトについて、何でもお聞きください。", 'bot');
+      greeted = true;
+    }
+    setTimeout(()=>input.focus(), 80);
+  }
+  function closeChat(){
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden','true');
+    launcher.classList.remove('hidden');
+  }
+
+  // TODO(backend): replace this stub with a real call to your RAG backend.
+  // It should retrieve relevant chunks about Yong, then ask an LLM and return the answer.
+  async function getAIResponse(question){
+    await new Promise(r => setTimeout(r, 600)); // fake "thinking" delay
+    return "🛠️ AIバックエンドは現在準備中です — こちらはフロントエンドのプレビューです。"
+         + "公開後は Yong の経歴をもとに RAG で回答します。"
+         + "それまではサイトをご覧いただくか、Contact からご連絡ください。";
+  }
+
+  async function handleSend(text){
+    const q = (text ?? input.value).trim();
+    if(!q) return;
+    input.value = '';
+    addMsg(q, 'user');
+    const typing = addMsg('…', 'bot');
+    sendBtn.disabled = true;
+    try {
+      const reply = await getAIResponse(q);
+      typing.textContent = reply;
+    } catch(e){
+      typing.textContent = "申し訳ありません、エラーが発生しました。もう一度お試しください。";
+    } finally {
+      sendBtn.disabled = false;
+      body.scrollTop = body.scrollHeight;
+    }
+  }
+
+  launcher.addEventListener('click', openChat);
+  if(heroBtn) heroBtn.addEventListener('click', openChat);
+  closeBtn.addEventListener('click', closeChat);
+  sendBtn.addEventListener('click', () => handleSend());
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') handleSend(); });
+  suggest.querySelectorAll('.s').forEach(s =>
+    s.addEventListener('click', () => handleSend(s.textContent)));
+</script>
+</body>
+</html>
